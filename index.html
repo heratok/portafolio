@@ -2,20 +2,60 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310a594'/%3E%3Ctext x='50%25' y='52%25' text-anchor='middle' dominant-baseline='central' font-family='Inter, system-ui, sans-serif' font-size='15' font-weight='600' fill='%23fafaf6'%3EHR%3C/text%3E%3C/svg%3E" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310a594'/%3E%3Ctext x='50%25' y='52%25' text-anchor='middle' dominant-baseline='central' font-family='Inter, system-ui, sans-serif' font-size='15' font-weight='600' fill='%23fafaf6'%3EHR%3C/text%3E%3C/svg%3E"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#fafaf6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1a1c25" media="(prefers-color-scheme: dark)" />
-    <title>Hector Rincon — Full Stack Developer</title>
-    <meta name="description" content="Hector Armando Rincon Farelo. Desarrollador Web Full Stack de Valledupar, Colombia. Construyo productos digitales con frontend moderno y backend sólido." />
-    <meta property="og:title" content="Hector Rincon — Full Stack Developer" />
-    <meta property="og:description" content="Portafolio, proyectos y habilidades de un desarrollador web full stack." />
+    <meta name="theme-color" content="#fafaf6" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var theme =
+            stored === 'dark' || stored === 'light'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          var root = document.documentElement;
+          if (theme === 'dark') {
+            root.classList.add('dark');
+          } else {
+            root.classList.remove('dark');
+          }
+          root.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', theme === 'dark' ? '#1a1c25' : '#fafaf6');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <title>Héctor Rincón — Full Stack Developer</title>
+    <meta
+      name="description"
+      content="Héctor Armando Rincón Farelo. Desarrollador Web Full Stack de Valledupar, Colombia. Construyo productos digitales con frontend moderno y backend sólido."
+    />
+    <meta property="og:title" content="Héctor Rincón — Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="Portafolio, proyectos y habilidades de Héctor Rincón, desarrollador web full stack."
+    />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Héctor Rincón — Full Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="Portafolio, proyectos y habilidades de Héctor Rincón, desarrollador web full stack."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
   </head>

@@ -19,16 +19,16 @@ function Brand() {
   return (
     <a
       href="#home"
-      className="group -ml-2 inline-flex items-center gap-2.5 rounded-md p-2 outline-none"
-      aria-label="Hector Rincon — Inicio"
+      className="group -ml-2 inline-flex items-center gap-2.5 rounded-md p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      aria-label="Héctor Rincón — Inicio"
     >
       <span className="relative inline-flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground font-bold text-sm leading-none shadow-soft-sm transition-transform duration-300 ease-out-expo group-hover:scale-105">
         HR
-        <span className="absolute inset-0 rounded-md ring-1 ring-inset ring-white/15" aria-hidden />
+        <span className="absolute inset-0 rounded-md ring-1 ring-inset ring-white/15" aria-hidden="true" />
       </span>
       <span className="hidden sm:inline-flex flex-col leading-tight">
         <span className="text-sm font-semibold tracking-tight text-foreground">
-          Hector Rincon
+          Héctor Rincón
         </span>
         <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
           Full Stack
@@ -55,18 +55,19 @@ function NavLink({
       onClick={onClick}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        'group relative inline-flex items-center rounded-md px-3 py-3 text-sm font-medium',
+        'relative inline-flex items-center rounded-md px-3 py-3 text-sm font-medium',
         'transition-colors duration-200',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
         '-mx-1',
         active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
       )}
     >
       {label}
       <span
-        aria-hidden
+        aria-hidden="true"
         className={cn(
           'absolute inset-x-2 -bottom-0.5 h-px origin-left bg-foreground transition-transform duration-300 ease-out-expo',
-          active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+          active ? 'scale-x-100' : 'scale-x-0'
         )}
       />
     </a>
@@ -74,7 +75,7 @@ function NavLink({
 }
 
 function useActiveSection() {
-  const [active, setActive] = React.useState<string>('home');
+  const [active, setActive] = React.useState<string>(sectionIds[0] ?? 'home');
 
   React.useEffect(() => {
     const elements = sectionIds
@@ -83,18 +84,52 @@ function useActiveSection() {
 
     if (!elements.length) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]) setActive(visible[0].target.id);
-      },
-      { rootMargin: '-40% 0px -55% 0px', threshold: [0, 0.25, 0.5, 0.75, 1] }
-    );
+    let rafId = 0;
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const computeActive = () => {
+      rafId = 0;
+
+      // Highlight the last section when scrolled to the bottom of the page
+      const reachedBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 24;
+      if (reachedBottom) {
+        const lastId = elements[elements.length - 1].id;
+        setActive((prev) => (prev === lastId ? prev : lastId));
+        return;
+      }
+
+      // Activation line positioned below the fixed 64px header
+      const activationLine = Math.min(180, window.innerHeight * 0.28);
+      let current = elements[0].id;
+
+      for (const el of elements) {
+        if (el.getBoundingClientRect().top <= activationLine) {
+          current = el.id;
+        } else {
+          break;
+        }
+      }
+
+      setActive((prev) => (prev === current ? prev : current));
+    };
+
+    const scheduleCompute = () => {
+      if (rafId !== 0) return;
+      rafId = window.requestAnimationFrame(computeActive);
+    };
+
+    computeActive();
+    window.addEventListener('scroll', scheduleCompute, { passive: true });
+    window.addEventListener('resize', scheduleCompute, { passive: true });
+    window.addEventListener('hashchange', scheduleCompute);
+
+    return () => {
+      window.removeEventListener('scroll', scheduleCompute);
+      window.removeEventListener('resize', scheduleCompute);
+      window.removeEventListener('hashchange', scheduleCompute);
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   return active;
@@ -158,7 +193,7 @@ const Header: React.FC<HeaderProps> = ({ theme, toggleTheme }) => {
                   className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-md text-foreground/80 hover:bg-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   aria-label="Abrir menú"
                 >
-                  <Menu className="h-5 w-5" />
+                  <Menu className="h-5 w-5" aria-hidden="true" />
                 </button>
               </SheetTrigger>
               <SheetContent>
@@ -171,37 +206,35 @@ const Header: React.FC<HeaderProps> = ({ theme, toggleTheme }) => {
                     className="flex-1 overflow-y-auto px-6 py-8"
                   >
                     <ul className="flex flex-col gap-1">
-                      {navItems.map((item, i) => (
-                        <li
-                          key={item.href}
-                          data-reveal
-                          style={{ transitionDelay: `${80 + i * 40}ms` }}
-                        >
-                          <SheetClose asChild>
-                            <a
-                              href={item.href}
-                              aria-current={
-                                activeId === item.href.replace('#', '') ? 'page' : undefined
-                              }
-                              className={cn(
-                                'flex items-center justify-between rounded-md px-3 py-3 text-base font-medium',
-                                'transition-colors duration-200',
-                                activeId === item.href.replace('#', '')
-                                  ? 'bg-secondary text-foreground'
-                                  : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
-                              )}
-                            >
-                              <span>{item.label}</span>
-                              <span
-                                aria-hidden
-                                className="font-mono text-[10px] text-muted-foreground/60"
+                      {navItems.map((item, i) => {
+                        const isActive = activeId === item.href.replace('#', '');
+                        return (
+                          <li key={item.href}>
+                            <SheetClose asChild>
+                              <a
+                                href={item.href}
+                                aria-current={isActive ? 'page' : undefined}
+                                className={cn(
+                                  'flex items-center justify-between rounded-md px-3 py-3 text-base font-medium',
+                                  'transition-colors duration-200',
+                                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                                  isActive
+                                    ? 'bg-secondary text-foreground'
+                                    : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
+                                )}
                               >
-                                {String(i + 1).padStart(2, '0')}
-                              </span>
-                            </a>
-                          </SheetClose>
-                        </li>
-                      ))}
+                                <span>{item.label}</span>
+                                <span
+                                  aria-hidden="true"
+                                  className="font-mono text-[10px] text-muted-foreground/60"
+                                >
+                                  {String(i + 1).padStart(2, '0')}
+                                </span>
+                              </a>
+                            </SheetClose>
+                          </li>
+                        );
+                      })}
                     </ul>
                   </nav>
                   <div className="border-t border-border px-6 py-5">
