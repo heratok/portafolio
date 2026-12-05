@@ -1,7 +1,14 @@
 import * as React from 'react';
 import { Menu } from 'lucide-react';
 import { Button } from '../ui/button';
-import { Sheet, SheetContent, SheetTrigger, SheetClose } from '../ui/sheet';
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+  SheetClose,
+  SheetTitle,
+  SheetDescription,
+} from '../ui/sheet';
 import { ThemeToggle } from '../ui/theme-toggle';
 import { Container } from './Container';
 import { navItems } from '../../data/navigation';
@@ -30,7 +37,7 @@ function Brand() {
         <span className="text-sm font-semibold tracking-tight text-foreground">
           Héctor Rincón
         </span>
-        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+        <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
           Full Stack
         </span>
       </span>
@@ -197,6 +204,10 @@ const Header: React.FC<HeaderProps> = ({ theme, toggleTheme }) => {
                 </button>
               </SheetTrigger>
               <SheetContent>
+                <SheetTitle className="sr-only">Menú de navegación</SheetTitle>
+                <SheetDescription className="sr-only">
+                  Enlaces principales del portafolio de Héctor Rincón
+                </SheetDescription>
                 <div className="flex h-full flex-col">
                   <div className="border-b border-border px-6 py-5">
                     <Brand />
@@ -226,7 +237,7 @@ const Header: React.FC<HeaderProps> = ({ theme, toggleTheme }) => {
                                 <span>{item.label}</span>
                                 <span
                                   aria-hidden="true"
-                                  className="font-mono text-[10px] text-muted-foreground/60"
+                                  className="font-mono text-[11px] text-muted-foreground"
                                 >
                                   {String(i + 1).padStart(2, '0')}
                                 </span>
@@ -243,7 +254,7 @@ const Header: React.FC<HeaderProps> = ({ theme, toggleTheme }) => {
                         Hablemos
                       </a>
                     </Button>
-                    <p className="mt-3 text-center font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                    <p className="mt-3 text-center font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
                       Disponible para nuevos proyectos
                     </p>
                   </div>

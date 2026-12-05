@@ -35,7 +35,7 @@ const Skills: React.FC = () => {
   );
 
   return (
-    <Section id="skills" aria-label="Habilidades">
+    <Section id="skills" tone="muted" aria-label="Habilidades">
       <Container ref={ref}>
         <div data-reveal>
           <SectionHeading
@@ -48,9 +48,9 @@ const Skills: React.FC = () => {
         {/* Segmented filter */}
         <div
           data-reveal
-          role="tablist"
-          aria-label="Filtrar por categoría"
-          className="mt-10 mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-1 rounded-full border border-border bg-card/60 p-1 shadow-soft-sm backdrop-blur-sm"
+          role="group"
+          aria-label="Filtrar habilidades por categoría"
+          className="mt-10 mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-1 rounded-full border border-border bg-card/80 p-1 shadow-soft-sm backdrop-blur-sm"
           style={{ transitionDelay: '80ms' }}
         >
           {categories.map((c) => {
@@ -58,48 +58,34 @@ const Skills: React.FC = () => {
             return (
               <button
                 key={c.id}
-                role="tab"
-                aria-selected={isActive}
+                type="button"
+                aria-pressed={isActive}
                 onClick={() => setActive(c.id)}
                 className={cn(
-                  'relative inline-flex h-8 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-medium',
+                  'relative inline-flex h-9 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-medium',
                   'transition-colors duration-200',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
                   isActive
-                    ? 'text-primary-foreground'
+                    ? 'bg-foreground text-background shadow-soft-sm'
                     : 'text-muted-foreground hover:text-foreground'
                 )}
               >
                 {isActive && (
                   <span
-                    aria-hidden
-                    className="absolute inset-0 rounded-full bg-foreground"
+                    aria-hidden="true"
+                    className="inline-block h-1.5 w-1.5 rounded-full bg-background"
                   />
                 )}
-                {isActive && (
-                  <span
-                    aria-hidden
-                    className="relative inline-block h-1.5 w-1.5 rounded-full bg-background"
-                  />
-                )}
-                <span className="relative">{c.label}</span>
+                <span>{c.label}</span>
               </button>
             );
           })}
         </div>
 
         {/* Skills grid */}
-        <ul
-          data-reveal
-          className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5"
-          style={{ transitionDelay: '160ms' }}
-        >
-          {filtered.map((skill, i) => (
-            <li
-              key={skill.name}
-              data-reveal
-              style={{ transitionDelay: `${200 + i * 35}ms` }}
-            >
+        <ul className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+          {filtered.map((skill) => (
+            <li key={skill.name}>
               <article
                 className={cn(
                   'group relative flex h-full flex-col gap-3 rounded-lg border border-border bg-card p-4 sm:p-5',
@@ -107,24 +93,19 @@ const Skills: React.FC = () => {
                   'hover:-translate-y-0.5 hover:border-foreground/15 hover:shadow-soft-md'
                 )}
               >
-                <div className="flex items-center justify-between">
-                  <span
-                    className={cn(
-                      'inline-flex h-9 w-9 items-center justify-center rounded-md transition-transform duration-300 ease-out-expo group-hover:scale-110',
-                      categoryAccent[skill.category]
-                    )}
-                    aria-hidden
-                  >
-                    <IconByName name={skill.icon} size={18} />
-                  </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground/70">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                </div>
+                <span
+                  className={cn(
+                    'inline-flex h-9 w-9 items-center justify-center rounded-md transition-transform duration-300 ease-out-expo group-hover:scale-110',
+                    categoryAccent[skill.category]
+                  )}
+                  aria-hidden="true"
+                >
+                  <IconByName name={skill.icon} size={18} />
+                </span>
                 <h3 className="text-sm font-semibold tracking-tight text-foreground">
                   {skill.name}
                 </h3>
-                <p className="mt-auto font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                <p className="mt-auto font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
                   {categoryLabel(skill.category)}
                 </p>
               </article>
@@ -133,10 +114,7 @@ const Skills: React.FC = () => {
         </ul>
 
         {filtered.length === 0 && (
-          <p
-            data-reveal
-            className="mt-12 text-center text-sm text-muted-foreground"
-          >
+          <p className="mt-12 text-center text-sm text-muted-foreground">
             No hay habilidades en esta categoría todavía.
           </p>
         )}
@@ -154,8 +132,8 @@ function categoryLabel(c: Skill['category']) {
     case 'backend':
       return 'Backend';
     case 'tools':
-      return 'Tools';
+      return 'Herramientas';
     case 'other':
-      return 'Other';
+      return 'Otros';
   }
 }

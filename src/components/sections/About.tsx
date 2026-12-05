@@ -84,7 +84,7 @@ const About: React.FC = () => {
                     className="flex flex-col gap-2 bg-card p-5 sm:p-6"
                   >
                     <dt className="flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground">
-                      <Icon className="h-3.5 w-3.5 text-primary" strokeWidth={2} />
+                      <Icon className="h-3.5 w-3.5 text-primary" strokeWidth={2} aria-hidden="true" />
                       <span>{fact.label}</span>
                     </dt>
                     <dd className="text-base sm:text-lg font-semibold text-foreground">
@@ -112,8 +112,11 @@ const About: React.FC = () => {
                   style={{ transitionDelay: `${120 + i * 80}ms` }}
                 >
                   <div className="flex items-center gap-3">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-accent text-accent-foreground">
-                      <Icon className="h-5 w-5" strokeWidth={1.75} />
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-accent text-accent-foreground"
+                    >
+                      <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                     </span>
                     <h3 className="text-lg font-semibold tracking-tight">
                       {cap.title}
@@ -145,24 +148,29 @@ const About: React.FC = () => {
           style={{ transitionDelay: '120ms' }}
         >
           <div
-            aria-hidden
+            aria-hidden="true"
             className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 bg-glow-primary"
           />
           <div
-            aria-hidden
+            aria-hidden="true"
             className="pointer-events-none absolute -left-20 -bottom-20 h-56 w-56 bg-glow-primary opacity-60"
           />
           <div className="relative max-w-3xl">
             <blockquote className="text-xl sm:text-2xl leading-snug tracking-tight text-balance">
-              <span className="font-serif text-primary/80">&ldquo;</span>
-              El mejor código no es el más clever — es el que otro developer
-              puede leer un año después y entender. La tecnología tiene que
-              resolver problemas reales y mejorar la vida de las personas.
-              <span className="font-serif text-primary/80">&rdquo;</span>
+              <span aria-hidden="true" className="font-semibold text-primary/80">
+                &ldquo;
+              </span>
+              El mejor código no es el más ingenioso — es el que otro
+              desarrollador puede leer un año después y entender. La tecnología
+              tiene que resolver problemas reales y mejorar la vida de las
+              personas.
+              <span aria-hidden="true" className="font-semibold text-primary/80">
+                &rdquo;
+              </span>
             </blockquote>
             <figcaption className="mt-6 flex items-center gap-3 text-sm">
-              <span className="h-px w-8 bg-current opacity-30" />
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] opacity-70">
+              <span aria-hidden="true" className="h-px w-8 bg-current opacity-30" />
+              <span className="font-mono text-xs uppercase tracking-[0.18em] opacity-80">
                 Mi filosofía
               </span>
             </figcaption>

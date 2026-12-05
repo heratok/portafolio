@@ -18,17 +18,16 @@ const Hero: React.FC = () => {
     <section
       id="home"
       aria-label="Presentación"
-      className="relative overflow-hidden pt-28 pb-20 sm:pt-32 sm:pb-24 md:pt-40 md:pb-32"
+      className="relative overflow-hidden pt-28 pb-20 sm:pt-32 sm:pb-24 md:pt-40 lg:pb-36"
     >
       {/* Atmospheric backdrop — soft radial spotlight only. No decorative grid. */}
       <div
-        aria-hidden
+        aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-spotlight"
       />
 
       <Container className="relative">
         <div ref={ref} className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-          {/* Left column (copy) */}
           {/* Copy column */}
           <div className="flex flex-col">
             <div
@@ -36,7 +35,7 @@ const Hero: React.FC = () => {
               className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur-sm"
               style={{ transitionDelay: '40ms' }}
             >
-              <span className="relative flex h-1.5 w-1.5">
+              <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success/60" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-success" />
               </span>
@@ -50,9 +49,9 @@ const Hero: React.FC = () => {
             >
               Hola, soy{' '}
               <span className="relative whitespace-nowrap text-primary">
-                Hector Rincon
+                Héctor Rincón
                 <svg
-                  aria-hidden
+                  aria-hidden="true"
                   viewBox="0 0 240 8"
                   className="absolute -bottom-1.5 left-0 h-2 w-full text-primary/40"
                   preserveAspectRatio="none"
@@ -87,7 +86,10 @@ const Hero: React.FC = () => {
               <Button asChild size="lg" className="group">
                 <a href="#projects">
                   Ver proyectos
-                  <ArrowUpRight className="transition-transform duration-300 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="transition-transform duration-300 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
                 </a>
               </Button>
               <Button asChild size="lg" variant="outline">
@@ -117,24 +119,27 @@ const Hero: React.FC = () => {
               className="mt-10 flex max-w-md items-center gap-4"
               style={{ transitionDelay: '440ms' }}
             >
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
                 Encuéntrame en
               </span>
-              <div className="h-px w-8 bg-border" />
+              <div className="h-px w-8 bg-border" aria-hidden="true" />
               <ul className="flex items-center gap-1">
-                {socialLinks.map((link) => (
-                  <li key={link.platform}>
-                    <a
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={link.platform}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
-                    >
-                      <SocialIcon name={link.icon} />
-                    </a>
-                  </li>
-                ))}
+                {socialLinks.map((link) => {
+                  const isExternal = link.url.startsWith('http');
+                  return (
+                    <li key={link.platform}>
+                      <a
+                        href={link.url}
+                        target={isExternal ? '_blank' : undefined}
+                        rel={isExternal ? 'noopener noreferrer' : undefined}
+                        aria-label={link.platform}
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                      >
+                        <SocialIcon name={link.icon} />
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>
@@ -148,51 +153,53 @@ const Hero: React.FC = () => {
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-border bg-card shadow-soft-md">
               <img
                 src="/img/foto_page-0001.jpg"
-                alt="Hector Armando Rincon Farelo"
-                className="h-full w-full object-cover"
+                alt="Héctor Armando Rincón Farelo"
+                className="h-full w-full scale-[1.05] object-cover object-top dark:brightness-[0.94] dark:contrast-[1.03]"
                 loading="eager"
                 decoding="async"
               />
-              {/* Soft inner border for a clean edge */}
+              {/* Soft inner border for a clean edge in both themes */}
               <span
-                aria-hidden
-                className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-foreground/5"
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-foreground/10 dark:ring-white/10"
               />
             </div>
 
-            {/* Floating detail card */}
-            <div
-              className="absolute -left-4 bottom-8 hidden sm:flex items-center gap-3 rounded-xl border border-border bg-popover/90 px-4 py-3 shadow-soft-md backdrop-blur-md"
-              data-reveal
-              style={{ transitionDelay: '600ms' }}
-            >
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent text-accent-foreground">
-                <Sparkles className="h-4 w-4" />
+            {/* Floating stack badge */}
+            <div className="absolute -left-3 bottom-6 hidden sm:flex items-center gap-2.5 rounded-xl border border-border bg-popover/95 px-3.5 py-2.5 shadow-soft-md backdrop-blur-md">
+              <span
+                aria-hidden="true"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground"
+              >
+                <Sparkles className="h-4 w-4" aria-hidden="true" />
               </span>
               <div className="flex flex-col leading-tight">
-                <span className="text-xs font-medium text-foreground">
+                <span className="whitespace-nowrap text-xs font-semibold text-foreground">
                   Frontend · Backend
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                  React · Node · TypeScript
+                <span className="whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
+                  React · Node · TS
                 </span>
               </div>
             </div>
           </div>
         </div>
-
-        {/* Scroll cue */}
-        <a
-          href="#about"
-          aria-label="Bajar a la siguiente sección"
-          className="group absolute bottom-2 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 rounded-md px-3 py-2 text-muted-foreground transition-colors hover:text-foreground lg:flex"
-        >
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em]">
-            Scroll
-          </span>
-          <ArrowDown className="h-4 w-4 transition-transform duration-500 ease-out-expo group-hover:translate-y-1" />
-        </a>
       </Container>
+
+      {/* Scroll cue positioned cleanly at bottom of section */}
+      <a
+        href="#about"
+        aria-label="Bajar a la siguiente sección"
+        className="group absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1.5 rounded-md px-3 py-2 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:flex"
+      >
+        <span className="font-mono text-[11px] uppercase tracking-[0.16em]">
+          Explorar
+        </span>
+        <ArrowDown
+          aria-hidden="true"
+          className="h-4 w-4 transition-transform duration-500 ease-out-expo group-hover:translate-y-1"
+        />
+      </a>
     </section>
   );
 };
@@ -205,6 +212,7 @@ function SocialIcon({ name }: { name: string }) {
     case 'Github':
       return (
         <svg
+          aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
           width="18"
           height="18"
@@ -221,6 +229,7 @@ function SocialIcon({ name }: { name: string }) {
     case 'Linkedin':
       return (
         <svg
+          aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
           width="18"
           height="18"
@@ -239,6 +248,7 @@ function SocialIcon({ name }: { name: string }) {
     case 'Mail':
       return (
         <svg
+          aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
           width="18"
           height="18"
