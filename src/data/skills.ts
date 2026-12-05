@@ -28,6 +28,11 @@ export const skills: Skill[] = [
     category: 'frontend',
   },
   {
+    name: 'Angular',
+    icon: 'Layers',
+    category: 'frontend',
+  },
+  {
     name: 'Vue.js',
     icon: 'Code2',
     category: 'frontend',

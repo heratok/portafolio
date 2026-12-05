@@ -58,9 +58,8 @@ export default {
         sm: 'calc(var(--radius) - 4px)',
       },
       fontFamily: {
-        sans: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Manrope', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-        serif: ['"Instrument Serif"', 'ui-serif', 'Georgia', 'serif'],
       },
       fontSize: {
         'display-2xl': ['clamp(2.5rem, 6vw + 0.5rem, 5.25rem)', { lineHeight: '1.04', letterSpacing: '-0.035em', fontWeight: '600' }],
@@ -85,54 +84,6 @@ export default {
       transitionDuration: {
         250: '250ms',
         350: '350ms',
-      },
-      keyframes: {
-        'fade-in-up': {
-          from: { opacity: '0', transform: 'translateY(14px)' },
-          to: { opacity: '1', transform: 'translateY(0)' },
-        },
-        'fade-in': {
-          from: { opacity: '0' },
-          to: { opacity: '1' },
-        },
-        'scale-in': {
-          from: { opacity: '0', transform: 'scale(0.97)' },
-          to: { opacity: '1', transform: 'scale(1)' },
-        },
-        'slide-in-right': {
-          from: { transform: 'translateX(100%)' },
-          to: { transform: 'translateX(0)' },
-        },
-        'slide-out-right': {
-          from: { transform: 'translateX(0)' },
-          to: { transform: 'translateX(100%)' },
-        },
-        marquee: {
-          from: { transform: 'translateX(0)' },
-          to: { transform: 'translateX(-50%)' },
-        },
-        shimmer: {
-          '100%': { transform: 'translateX(100%)' },
-        },
-        'accordion-down': {
-          from: { height: '0' },
-          to: { height: 'var(--radix-accordion-content-height)' },
-        },
-        'accordion-up': {
-          from: { height: 'var(--radix-accordion-content-height)' },
-          to: { height: '0' },
-        },
-      },
-      animation: {
-        'fade-in-up': 'fade-in-up 600ms cubic-bezier(0.16, 1, 0.3, 1) both',
-        'fade-in': 'fade-in 500ms cubic-bezier(0.16, 1, 0.3, 1) both',
-        'scale-in': 'scale-in 400ms cubic-bezier(0.16, 1, 0.3, 1) both',
-        'slide-in-right': 'slide-in-right 350ms cubic-bezier(0.16, 1, 0.3, 1)',
-        'slide-out-right': 'slide-out-right 250ms cubic-bezier(0.16, 1, 0.3, 1)',
-        marquee: 'marquee 38s linear infinite',
-        shimmer: 'shimmer 1.6s ease-in-out infinite',
-        'accordion-down': 'accordion-down 0.2s ease-out',
-        'accordion-up': 'accordion-up 0.2s ease-out',
       },
     },
   },
